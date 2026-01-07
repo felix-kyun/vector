@@ -11,13 +11,13 @@ typedef struct vector_t {
     void*  data;
 } vector_t;
 
-inline void*
+static inline void*
 get_item_at_index(vector_t* vec, size_t index)
 {
     return (char*)vec->data + (index * vec->item_size);
 }
 
-inline void
+static inline void
 copy_item_to_index(vector_t* vec, void* item, size_t index)
 {
     memcpy(get_item_at_index(vec, index), item, vec->item_size);
@@ -65,7 +65,7 @@ vector_destroy(vector_t* vec)
     }
 }
 
-inline void*
+void*
 vector_at(vector_t* vec, size_t index)
 {
     if (index >= vec->size)
@@ -73,25 +73,25 @@ vector_at(vector_t* vec, size_t index)
     return get_item_at_index(vec, index);
 }
 
-inline bool
+bool
 vector_empty(vector_t* vec)
 {
     return vec->size == 0;
 }
 
-inline size_t
+size_t
 vector_size(vector_t* vec)
 {
     return vec->size;
 }
 
-inline size_t
+size_t
 vector_capacity(vector_t* vec)
 {
     return vec->capacity;
 }
 
-inline int
+int
 vector_resize(vector_t* vec, size_t new_size)
 {
     if (!vec)
@@ -107,7 +107,7 @@ vector_resize(vector_t* vec, size_t new_size)
     return 0;
 }
 
-inline int
+int
 vector_reserve(vector_t* vec, size_t new_capacity)
 {
     if (!vec)
@@ -124,7 +124,7 @@ vector_reserve(vector_t* vec, size_t new_capacity)
     return 0;
 }
 
-inline int
+int
 vector_shrink_to_fit(vector_t* vec)
 {
     if (!vec)

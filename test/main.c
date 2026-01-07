@@ -1,6 +1,4 @@
-#include "__internals/__type_gen.h"
-
-VECTOR_DEFINE_TYPE(int, int)
+#include "types/int.h"
 
 int
 main(void)
